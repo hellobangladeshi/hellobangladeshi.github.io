@@ -500,10 +500,10 @@
         </div>
         <h1>Privacy <span>Policy</span></h1>
         <div class="app-badge">
-            <i class="fas fa-mobile-alt"></i> Earthquake Alert Pro
+            <i class="fas fa-mobile-alt"></i> Earthquake Alert Pro (v1.0.13)
         </div>
         <div class="last-updated">
-            <i class="far fa-calendar-alt"></i> Last Updated: June 29, 2026
+            <i class="far fa-calendar-alt"></i> Last Updated: November 29, 2026
         </div>
     </div>
 
@@ -522,16 +522,17 @@
         <h3>2.1 Information You Provide</h3>
         <ul>
             <li><strong>Device Information:</strong> Unique device identifiers, Android ID, and device model (for cloud sync and personalized features)</li>
-            <li><strong>Location Data:</strong> Precise or approximate location when you grant permission (for earthquake detection and distance calculations)</li>
+            <li><strong>Location Data:</strong> Precise or approximate global location when you grant permission (for global earthquake detection and distance calculations)</li>
             <li><strong>User Preferences:</strong> Alert settings, filter preferences, and app configurations (stored locally and synced to cloud)</li>
             <li><strong>Family Member Information:</strong> Names and phone numbers you voluntarily add for safety alerts (encrypted and stored securely)</li>
             <li><strong>In-App Purchases:</strong> Premium subscription status and coin balance (stored securely via Google Play Billing)</li>
+            <li><strong>Quiz &amp; Interaction Data:</strong> Scores and progress from the interactive Earthquake Safety Quiz</li>
         </ul>
 
         <h3>2.2 Information Automatically Collected</h3>
         <ul>
-            <li><strong>Usage Data:</strong> How you interact with the app, features used, and time spent (to improve user experience)</li>
-            <li><strong>Earthquake Data:</strong> Information about earthquakes you view or interact with (for analytics and feature improvement)</li>
+            <li><strong>Usage Data:</strong> How you interact with the app, features used (such as Digital Compass and Dual-Mode Maps), and time spent</li>
+            <li><strong>Earthquake Data:</strong> Information about global earthquakes you view or interact with (via USGS public feeds)</li>
             <li><strong>Crash Reports:</strong> Anonymous crash data via Firebase Crashlytics to improve app stability</li>
             <li><strong>Performance Data:</strong> App performance metrics to optimize user experience</li>
         </ul>
@@ -550,10 +551,12 @@
 
         <h3>3.1 Primary Purposes</h3>
         <ul>
-            <li><strong>Deliver Earthquake Alerts:</strong> Send timely notifications about earthquakes near your location</li>
+            <li><strong>Deliver Earthquake Alerts:</strong> Send timely global notifications about earthquakes near your location</li>
             <li><strong>Personalize Experience:</strong> Customize alerts based on your magnitude and distance preferences</li>
             <li><strong>Family Safety Features:</strong> Send "I am Safe" messages to your selected family members</li>
-            <li><strong>Improve Services:</strong> Analyze usage patterns to enhance app functionality and user experience</li>
+            <li><strong>Digital Compass &amp; Navigation:</strong> Provide accurate directional feedback and calibration tools</li>
+            <li><strong>Interactive Learning:</strong> Track and evaluate scores in the Earthquake Safety Quiz</li>
+            <li><strong>Dual-Mode Mapping:</strong> Render OpenStreetMap and Google Maps tiles smoothly</li>
         </ul>
 
         <h3>3.2 Secondary Purposes</h3>
@@ -565,7 +568,7 @@
         </ul>
 
         <div class="info-box">
-            <i class="fas fa-info-circle"></i> <strong>Note on Location Data:</strong> Your location is used <strong>only</strong> for earthquake detection and distance calculations. It is never shared with advertisers or third parties. All location processing is done locally on your device.
+            <i class="fas fa-info-circle"></i> <strong>Note on Location Data:</strong> Your location is used <strong>only</strong> for global earthquake detection and distance calculations. It is never shared with advertisers or third parties. All location processing is done locally on your device.
         </div>
     </div>
 
@@ -604,11 +607,12 @@
 
         <h3>5.1 Required Permissions</h3>
         <ul>
-            <li><strong>Location (Fine/Coarse):</strong> To show earthquakes near your location and provide accurate distance information</li>
+            <li><strong>Location (Fine/Coarse):</strong> To show global earthquakes near your location and provide accurate distance information</li>
             <li><strong>Notifications:</strong> To send earthquake alerts and safety notifications</li>
             <li><strong>Internet:</strong> To fetch earthquake data from USGS and sync with Firebase</li>
             <li><strong>Foreground Service:</strong> To continue monitoring for earthquakes while the app is in the background</li>
-            <li><strong>Vibrate:</strong> To provide haptic feedback during earthquake alerts</li>
+            <li><strong>Vibrate:</strong> To provide haptic feedback during earthquake alerts and compass interactions</li>
+            <li><strong>Sensors (Accelerometer / Magnetometer):</strong> To power the Digital Compass and Shake Detection features</li>
         </ul>
 
         <h3>5.2 Optional Permissions</h3>
@@ -627,10 +631,9 @@
         </div>
 
         <div class="highlight-box">
-            <i class="fas fa-exclamation-triangle"></i> <strong>Background Location:</strong>
-            This permission is only used to detect earthquakes even when the app is in the background.
-            You can disable this in your device settings at any time without losing core functionality.
-            We do not track your location history.
+            <i class="fas fa-exclamation-triangle"></i> <strong>Background Location &amp; Sensors:</strong>
+            Background location is only used to detect earthquakes even when the app is in the background. Device sensors are used exclusively for offline shake detection and digital compass navigation.
+            You can disable these in your device settings at any time without losing core functionality.
         </div>
     </div>
 
@@ -642,7 +645,7 @@
         <ul>
             <li><strong>Location Settings:</strong> Enable/disable location access anytime in your device settings</li>
             <li><strong>Notification Preferences:</strong> Customize which alerts you receive in the app settings</li>
-            <li><strong>Sound & Vibration:</strong> Control alert sounds and vibration in settings</li>
+            <li><strong>Sound &amp; Vibration:</strong> Control alert sounds and vibration in settings</li>
             <li><strong>Family Members:</strong> Full control to add, edit, or delete family member information</li>
             <li><strong>Shake Detection:</strong> Enable/disable offline shake detection</li>
         </ul>
@@ -681,9 +684,10 @@
         <ul>
             <li><strong>Google Play Services:</strong> For location, maps, push notifications, and billing</li>
             <li><strong>Firebase:</strong> For cloud storage (Firestore), analytics, and crash reporting (Crashlytics)</li>
-            <li><strong>USGS API:</strong> For earthquake data (publicly available)</li>
+            <li><strong>USGS API:</strong> For global earthquake data (publicly available)</li>
             <li><strong>Google AdMob:</strong> For displaying advertisements (in the free version)</li>
             <li><strong>Google Billing:</strong> For processing premium subscriptions</li>
+            <li><strong>OpenStreetMap (OSMDroid):</strong> For free, detailed global map navigation</li>
         </ul>
 
         <h3>8.2 Third-Party Privacy Policies</h3>
@@ -748,7 +752,7 @@
 
         <h3>Contact Information</h3>
         <ul>
-            <li><strong>Email:</strong> <a href="mailto:info.hellobangladeshi@gmail.com">info.hellobangladeshi@gmail.com</a></li>
+            <li><strong>Email:</strong> <a href="mailto:support.hellobangladeshi@gmail.com">support.hellobangladeshi@gmail.com</a></li>
             <li><strong>Website:</strong> <a href="https://hellobangladeshi.github.io" target="_blank">hellobangladeshi.github.io</a></li>
             <li><strong>Developer:</strong> Farabi Walid</li>
             <li><strong>Company:</strong> Hello Bangladeshi</li>
@@ -774,7 +778,7 @@
                 <tbody>
                     <tr>
                         <td><strong>Location</strong></td>
-                        <td>Earthquake alerts, distance calculations</td>
+                        <td>Global earthquake alerts, distance calculations</td>
                         <td><span class="tag tag-green">No</span> (locally processed)</td>
                     </tr>
                     <tr>
@@ -822,7 +826,7 @@
             <li><strong>Right to Object:</strong> Object to data processing for marketing or analytics</li>
             <li><strong>Right to Withdraw Consent:</strong> Withdraw consent at any time</li>
         </ul>
-        <p>For GDPR-related requests, contact us at <a href="mailto:info.hellobangladeshi@gmail.com">info.hellobangladeshi@gmail.com</a> with the subject line "GDPR Request".</p>
+        <p>For GDPR-related requests, contact us at <a href="mailto:support.hellobangladeshi@gmail.com">support.hellobangladeshi@gmail.com</a> with the subject line "GDPR Request".</p>
 
         <h3>14.2 For Users in California (CCPA)</h3>
         <ul>
@@ -854,7 +858,7 @@
         <div class="footer-links">
             <a href="https://hellobangladeshi.github.io">Home</a>
             <a href="https://hellobangladeshi.github.io/earthquake-alert-terms.html">Terms of Service</a>
-            <a href="mailto:info.hellobangladeshi@gmail.com">Contact</a>
+            <a href="mailto:support.hellobangladeshi@gmail.com">Contact</a>
         </div>
 
         <p style="margin-top:20px; opacity:0.4; font-size:0.8rem;">
