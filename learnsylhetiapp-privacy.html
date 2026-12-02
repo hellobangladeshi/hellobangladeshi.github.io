@@ -756,8 +756,8 @@
                     </ul>
                     <p><strong>কেন ব্যবহার করি:</strong> শুধুমাত্র অ্যাপের বাগ খুঁজে বের করা ও ফিক্স করার জন্য। এই ডেটা ব্যবহার করে কাউকে ব্যক্তিগতভাবে শনাক্ত করা সম্ভব নয়।</p>
                     <div class="highlight-box">
-                        <i class="fas fa-check-circle"></i> <strong>আপনার নিয়ন্ত্রণ:</strong> আপনি চাইলে ডিভাইস সেটিংস থেকে Firebase-এর ডেটা সংগ্রহ বন্ধ করতে পারেন (Android: Settings → Google → Ads → Opt out of Ads Personalization, তবে এটি সরাসরি Crashlytics-কে প্রভাবিত নাও করতে পারে)। Firebase-এর সম্পূর্ণ ডেটা নীতি জানতে <a href="https://firebase.google.com/support/privacy" target="_blank" style="color: #69C9D0;">এই লিংকে</a> দেখুন।
-                    </div>
+                        <i class="fas fa-check-circle"></i> <strong>আপনার নিয়ন্ত্রণ:</strong> আপনি চাইলে ডিভাইস সেটিংস থেকে Firebase-এর ডেটা সংগ্রহ বন্ধ করতে পারেন (Android: Settings → Google → Ads → Opt out of Ads Personalization, তবে এটি সরাসরি Crashlytics-কে প্রভাবিত নাও করতে পারে)। Firebase-এর সম্পূর্ণ ডেটা নীতি জানতে <a href="https://firebase.google.com/support/privacy" target="_blank" style="color: #69C9D0;">এই লিংকে</a> দেখুন।</li>
+                    </ul>
                 </div>
 
                 <div class="policy-section lang-section" data-lang="en">
@@ -820,6 +820,15 @@
         })();
 
         // ===== 2. LANGUAGE TOGGLE =====
+        (function initLang() {
+            try {
+                const saved = localStorage.getItem('privacy_lang') || 'bn';
+                setLanguage(saved);
+            } catch (e) {
+                setLanguage('bn');
+            }
+        })();
+
         function setLanguage(lang) {
             document.getElementById('langBn').classList.toggle('active', lang === 'bn');
             document.getElementById('langEn').classList.toggle('active', lang === 'en');
@@ -832,15 +841,6 @@
                 localStorage.setItem('privacy_lang', lang);
             } catch (e) { /* ignore */ }
         }
-
-        (function restoreLang() {
-            try {
-                const saved = localStorage.getItem('privacy_lang');
-                if (saved) {
-                    setLanguage(saved);
-                }
-            } catch (e) { /* ignore */ }
-        })();
 
         // ===== 3. SCROLL TO TOP =====
         const scrollBtn = document.getElementById('scrollTopBtn');
